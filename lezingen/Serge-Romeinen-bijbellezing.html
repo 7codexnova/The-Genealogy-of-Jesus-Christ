@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bijbellezing – Grigor</title>
+
+  <style>
+    body {
+      font-family: "Georgia", "Garamond", serif;
+      background-color: #F9F6F1;
+      color: #2c2c2c;
+      margin: 0;
+      padding: 5rem 2rem;
+      max-width: 1000px;
+      margin-inline: auto;
+      line-height: 1.8;
+      background-image: radial-gradient(
+        circle at bottom right,
+        rgba(123, 91, 150, 0.09),
+        transparent 60%
+      );
+    }
+
+    /* ===== NAVIGATIE ===== */
+    .navbar {
+      width: 100%;
+      background: linear-gradient(120deg, #7C1C1C, #3B2D57);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      border-bottom: 2px solid #C6A664;
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .navbar li a {
+      display: block;
+      padding: 1rem 2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #F9F6F1;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+    }
+
+    .navbar li a:hover {
+      background-color: #C6A664;
+      color: #3B2D57;
+    }
+
+    /* ===== TITEL ===== */
+    .header {
+      text-align: center;
+      margin-top: 7rem;
+      margin-bottom: 3rem;
+    }
+
+    .armenian-cross {
+      width: 3.3rem;
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    h1 {
+      color: #3B2D57;
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .speaker {
+      color: #7C1C1C;
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+
+    .scripture {
+      color: #8A795D;
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== AUDIO ===== */
+    .audio-section {
+      background: #f8f5f0;
+      border: 1px solid #d8cdb9;
+      border-left: 4px solid #C6A664;
+      border-radius: 10px;
+      padding: 1.3rem;
+      margin-bottom: 2rem;
+    }
+
+    .audio-section h3 {
+      color: #7C1C1C;
+      margin-top: 0;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== TEKST ===== */
+    .reading-paper {
+      background: #fffdf9;
+      border: 1px solid #e1d7c6;
+      border-radius: 12px;
+      padding: 3rem;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    }
+
+    .reading-paper h2 {
+      text-align: center;
+      color: #7C1C1C;
+      font-size: 1.5rem;
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+
+    .reading-paper p {
+      font-size: 1.08rem;
+      line-height: 2;
+      color: #35313a;
+      text-align: justify;
+      margin-bottom: 1.5rem;
+    }
+
+    .reading-paper h3 {
+      color: #3B2D57;
+      font-size: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .bible-quote {
+      border-left: 3px solid #C6A664;
+      padding: 0.5rem 1.2rem;
+      margin: 2rem 0;
+      color: #7C1C1C;
+      font-style: italic;
+      background: rgba(198,166,100,0.08);
+    }
+
+    /* ===== TERUGKNOP ===== */
+    .back-button {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.7rem 1.3rem;
+      background: linear-gradient(120deg, #7C1C1C, #3B2D57);
+      color: #F9F6F1;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back-button:hover {
+      background: #C6A664;
+      color: #3B2D57;
+    }
+
+    /* ===== MOBIEL ===== */
+    @media (max-width: 600px) {
+      body {
+        padding: 5rem 1rem 2rem;
+      }
+
+      .navbar ul {
+        overflow-x: auto;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+      }
+
+      .navbar li {
+        flex: 0 0 auto;
+      }
+
+      .navbar li a {
+        padding: 0.75rem 1rem;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      .reading-paper {
+        padding: 1.4rem;
+      }
+
+      .reading-paper p {
+        font-size: 1rem;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATIE ===== -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="../index.html">Bijbel</a></li>
+      <li><a href="../preek.html">Preek</a></li>
+      <li><a href="../Onderzoek.html">Studie/Onderzoek</a></li>
+      <li><a href="../bronnen.html">PDF/Bron</a></li>
+      <li><a href="../Lezingen.html">Lezingen</a></li>
+      <li><a href="../Bibliotheek.html">Bibliotheek</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+
+    <img src="../photos/armenian-cross.png"
+         class="armenian-cross"
+         alt="Armeens kruis">
+
+    <h1>Romeinen</h1>
+
+    <div class="speaker">Door Serge</div>
+
+    <div class="scripture">
+      Bijbelgedeelte: Romeinen 1:1-17
+    </div>
+
+  </header>
+
+  <!-- ===== VOLLEDIGE TEKST ===== -->
+  <main class="reading-paper">
+
+    <h2>De Bijbellezing</h2>
+
+    <p>
+      Plaats hier de introductie van de Bijbellezing.
+      Dit is de eerste alinea van de tekst.
+    </p>
+
+    <p>
+      Plaats hier de volgende alinea. De tekst wordt
+      automatisch opgemaakt met voldoende ruimte tussen
+      de verschillende alinea's, zodat het prettig leest.
+    </p>
+
+    <h3>Een nieuw onderdeel</h3>
+
+    <p>
+      Wanneer de Bijbellezing uit meerdere onderdelen
+      bestaat, kun je tussenkopjes gebruiken om de tekst
+      overzichtelijk te verdelen.
+    </p>
+
+    <div class="bible-quote">
+      "Plaats hier eventueel een Bijbelvers dat tijdens
+      de Bijbellezing wordt aangehaald."
+    </div>
+
+    <p>
+      Ga hier verder met de volledige tekst van de
+      Bijbellezing.
+    </p>
+
+    <p>
+      Plaats hier de afsluiting van de Bijbellezing.
+    </p>
+
+  </main>
+
+  <!-- ===== TERUG ===== -->
+  <a href="../Lezingen.html" class="back-button">
+    ← Terug naar Bijbellezingen
+  </a>
+
+</body>
+</html>

@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bijbelstudie & Onderzoek 2025</title>
+
   <style>
     body {
       font-family: "Georgia", "Garamond", serif;
@@ -149,7 +151,7 @@
       background-color: #e1dfdb;
     }
 
-    /* ===== SUBTIELE DECORATIE ELEMENTEN ===== */
+    /* ===== SUBTIELE DECORATIE ===== */
     hr.decor {
       border: none;
       border-top: 2px solid #C6A664;
@@ -172,54 +174,168 @@
       font-weight: bold;
     }
 
-    /* ============================================= Mobile verie ============================================= */
-/* ===== NAVBAR ===== */
-@media (max-width: 600px) {
-  .navbar ul {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    justify-content: flex-start; 
-    padding-left: 0;             
-    margin: 0;                   
-  }
+    /* ===== WACHTWOORDSCHERM ===== */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #F9F6F1;
+      background-image: radial-gradient(
+        circle at top left,
+        rgba(198,166,100,0.12),
+        transparent 60%
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
 
-  .navbar li {
-    flex: 0 0 auto;             
-  }
+    .login-box {
+      background: #fffdf9;
+      border: 1px solid #C6A664;
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      box-sizing: border-box;
+    }
 
-  .navbar li a {
-    padding: 0.75rem 1rem;      
-    font-size: 1rem;            
-    border-right: 1px solid rgba(255,255,255,0.1); 
-  }
-}
+    .login-box img {
+      width: 55px;
+      margin-bottom: 1rem;
+    }
+
+    .login-box h2 {
+      margin-top: 0;
+    }
+
+    .login-box p {
+      color: #3B2D57;
+    }
+
+    .login-box input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.9rem;
+      margin: 1rem 0;
+      border: 1px solid #C6A664;
+      border-radius: 8px;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(120deg, #7C1C1C, #3B2D57);
+      color: #F9F6F1;
+      border: 1px solid #C6A664;
+      border-radius: 8px;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background: #C6A664;
+      color: #3B2D57;
+    }
+
+    #login-error {
+      color: #7C1C1C;
+      display: none;
+      font-size: 0.9rem;
+      margin-bottom: 0;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 600px) {
+      .navbar ul {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        justify-content: flex-start;
+        padding-left: 0;
+        margin: 0;
+      }
+
+      .navbar li {
+        flex: 0 0 auto;
+      }
+
+      .navbar li a {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border-right: 1px solid rgba(255,255,255,0.1);
+      }
+
+      .login-box {
+        padding: 2rem 1.5rem;
+      }
+    }
   </style>
 </head>
+
 <body>
 
+  <!-- ===== WACHTWOORDSCHERM ===== -->
+  <div id="login-screen">
+    <div class="login-box">
+      <img src="photos/armenian-cross.png" alt="Armenian Cross">
+
+      <h2>Privé Bijbelstudie</h2>
+
+      <p>
+        Deze pagina is alleen toegankelijk met een wachtwoord.
+      </p>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Voer het wachtwoord in"
+        autocomplete="current-password"
+        onkeydown="if(event.key === 'Enter') checkPassword()"
+      >
+
+      <button onclick="checkPassword()">Ontgrendelen</button>
+
+      <p id="login-error" role="alert">
+        Onjuist wachtwoord. Probeer opnieuw.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATIE ===== -->
   <nav class="navbar">
     <ul>
       <li><a href="index.html">Bijbel</a></li>
       <li><a href="preek.html">Preek</a></li>
       <li><a href="Onderzoek.html">Studie/Onderzoek</a></li>
       <li><a href="bronnen.html">PDF/Bron</a></li>
+      <li><a href="Lezingen.html">Lezingen</a></li>
       <li><a href="Bibliotheek.html">Bibliotheek</a></li>
     </ul>
   </nav>
 
-    <h1>
+  <!-- ===== ONDERZOEK 2025 ===== -->
+  <h1>
     <img src="photos/armenian-cross.png" alt="Armenian Cross" class="armenian-cross">
     Bijbelstudie & Onderzoek – 2025
   </h1>
 
   <p style="text-align:center; margin-bottom:2rem;">
-    Elke week een diepgaande analyse van een bijbelvers, door <strong>Emily</strong> en <strong>Elana</strong>.
+    Elke week een diepgaande analyse van een bijbelvers, door
+    <strong>Emily</strong> en <strong>Elana</strong>.
     Klik op een week om het verslag te lezen.
   </p>
 
   <div class="onderzoek-grid">
+
     <!-- WEEK 1 -->
     <a href="onderzoek/onderzoek-week1-Emily.html" class="onderzoek-item">
       <h3>Week 1</h3>
@@ -252,33 +368,57 @@
       <h3>Week 3</h3>
       <p>Elana – James 1:4</p>
     </a>
+
   </div>
 
-
-    <h1>
+  <!-- ===== ONDERZOEK 2026 ===== -->
+  <h1>
     <img src="photos/armenian-cross.png" alt="Armenian Cross" class="armenian-cross">
     Bijbelstudie & Onderzoek – 2026
   </h1>
 
   <div class="onderzoek-grid">
+
     <a href="onderzoek/Onderzoek.Jona.html" class="onderzoek-item">
       <h3>Week 5</h3>
       <p>Elana – Jona</p>
     </a>
+
     <a href="onderzoek/Onderzoek.Vasten.html" class="onderzoek-item">
       <h3>Week 9</h3>
       <p>Elana – Vasten</p>
     </a>
+
     <a href="onderzoek/Onderzoek.Serie.VS.TheBible.html" class="onderzoek-item">
       <h3>Week 10</h3>
       <p>Elana – Serie The Chosen vs The bible</p>
     </a>
+
     <a href="onderzoek/Onderzoek.Job.html" class="onderzoek-item">
       <h3>Week 11</h3>
       <p>Elana – Job</p>
     </a>
+
   </div>
 
+  <!-- ===== WACHTWOORDCONTROLE ===== -->
+  <script>
+    const correctPassword = "Chalcedon404NotFound!";
+
+    function checkPassword() {
+      const enteredPassword =
+        document.getElementById("password").value;
+
+      if (enteredPassword === correctPassword) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("login-error").style.display = "none";
+      } else {
+        document.getElementById("login-error").style.display = "block";
+        document.getElementById("password").value = "";
+        document.getElementById("password").focus();
+      }
+    }
+  </script>
 
 </body>
 </html>

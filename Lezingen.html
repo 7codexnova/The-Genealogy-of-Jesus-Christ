@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bijbellezingen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      font-family: "Georgia", "Garamond", serif;
+      background-color: #F9F6F1;
+      color: #2c2c2c;
+      margin: 0;
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin-inline: auto;
+      line-height: 1.8;
+      background-image: radial-gradient(
+        circle at bottom right,
+        rgba(123, 91, 150, 0.09),
+        transparent 60%
+      );
+    }
+
+    /* ===== NAVIGATIE ===== */
+    .navbar {
+      width: 100%;
+      background: linear-gradient(120deg, #7C1C1C, #3B2D57);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+      border-bottom: 2px solid #C6A664;
+    }
+
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .navbar li a {
+      display: block;
+      padding: 1rem 2rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #F9F6F1;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+      letter-spacing: 0.5px;
+    }
+
+    .navbar li:last-child a {
+      border-right: none;
+    }
+
+    .navbar li a:hover {
+      background-color: #C6A664;
+      color: #3B2D57;
+    }
+
+    /* ===== TITEL ===== */
+    h1 {
+      margin-top: 7rem;
+      text-align: center;
+      color: #3B2D57;
+      font-size: 2.4rem;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .armenian-cross {
+      display: block;
+      margin: 0 auto 0.7rem auto;
+      width: 3.3rem;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem;
+      color: #5B5068;
+      font-size: 1.05rem;
+    }
+
+    /* ===== SECTIE ===== */
+    .section-title {
+      color: #7C1C1C;
+      font-size: 1.5rem;
+      border-bottom: 2px solid #C6A664;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.8rem;
+    }
+
+    /* ===== BIJBELLEZINGEN ===== */
+    .reading-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .reading-card {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      background: #f8f5f0;
+      border: 1px solid #d8cdb9;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 9px rgba(0,0,0,0.07);
+      transition: 0.3s ease;
+    }
+
+    .reading-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 7px 16px rgba(0,0,0,0.13);
+      border-color: #C6A664;
+    }
+
+    /* ===== AFBEELDING ===== */
+    .reading-image {
+      background: linear-gradient(145deg, #7C1C1C, #3B2D57);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 210px;
+      color: #C6A664;
+      font-size: 3.5rem;
+    }
+
+    .reading-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      object-fit: cover;
+    }
+
+    /* ===== INHOUD ===== */
+    .reading-content {
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .reading-content h2 {
+      color: #7C1C1C;
+      font-size: 1.45rem;
+      margin: 0 0 0.2rem;
+    }
+
+    .role {
+      color: #9A804D;
+      font-style: italic;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .reading-content p {
+      color: #3B2D57;
+      font-size: 0.97rem;
+      margin: 0 0 1.2rem;
+    }
+
+    /* ===== KNOPPEN ===== */
+    .reading-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .reading-links a {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: bold;
+      color: #3B2D57;
+      background: rgba(198,166,100,0.2);
+      border: 1px solid #C6A664;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .reading-links a:hover {
+      background: #C6A664;
+      color: #fff;
+    }
+
+    /* ===== MOBIEL ===== */
+    @media (max-width: 700px) {
+      body {
+        padding: 5rem 1rem 2rem;
+      }
+
+      .navbar ul {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+      }
+
+      .navbar li {
+        flex: 0 0 auto;
+      }
+
+      .navbar li a {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+      }
+
+      .reading-card {
+        grid-template-columns: 1fr;
+      }
+
+      .reading-image {
+        min-height: 160px;
+        max-height: 200px;
+      }
+
+      .reading-image img {
+        height: 180px;
+        min-height: 180px;
+      }
+
+      .reading-content {
+        padding: 1.2rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== NAVIGATIE ===== -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html">Bijbel</a></li>
+      <li><a href="preek.html">Preek</a></li>
+      <li><a href="Onderzoek.html">Studie/Onderzoek</a></li>
+      <li><a href="bronnen.html">PDF/Bron</a></li>
+      <li><a href="Lezingen.html">Lezingen</a></li>
+      <li><a href="Bibliotheek.html">Bibliotheek</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== TITEL ===== -->
+  <h1>
+    <img src="photos/armenian-cross.png"
+         class="armenian-cross"
+         alt="Armeens kruis">
+    Bijbellezingen
+  </h1>
+
+  <p class="intro">
+    Een verzameling van Bijbellezingen en schriftelijke notulaties.
+    Lees de volledige tekst.
+  </p>
+
+  <!-- ===== BIJBELLEZINGEN ===== -->
+  <h2 class="section-title">Bijdragen van verschillende sprekers</h2>
+
+  <div class="reading-list">
+
+    <div class="reading-card">
+
+      <div class="reading-image">
+        <img alt="V">
+      </div>
+
+      <div class="reading-content">
+        <h2>Vartan</h2>
+        <div class="role">Vartan · Bijbellezing</div>
+
+        <p>
+          Volledige tekst van de Bijbellezing
+          door Vartan.
+        </p>
+
+        <div class="reading-links">
+          <a href="bronnen/grigor-bijbellezing.html">
+            Lees de tekst
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reading-card">
+
+      <div class="reading-image">
+        <img alt="TT">
+      </div>
+
+      <div class="reading-content">
+        <h2>Ter Taron</h2>
+        <div class="role">Ter Taron · Bijbellezing</div>
+
+        <p>
+          Volledige tekst en audio van de Bijbellezing
+          door Ter Taron.
+        </p>
+
+        <div class="reading-links">
+          <a href="bronnen/Ter-Taron-bijbellezing.html">
+            Lees de tekst
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reading-card">
+
+      <div class="reading-image">
+        <img alt="S">
+      </div>
+
+      <div class="reading-content">
+        <h2>Romeinen</h2>
+        <div class="role">Serge · Bijbellezing</div>
+
+        <p>
+          Bijbellezing over de brief aan de Romeinen met behulp van het commentaar van St. John Chrysostom.
+        </p>
+
+        <div class="reading-links">
+          <a href="lezingen/Serge-Romeinen-bijbellezing.html">
+            Lees de tekst
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

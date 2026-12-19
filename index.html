@@ -180,6 +180,64 @@
       color: #3B2D57;
     }
 
+/* ===== TAALKEUZE ===== */
+.language-switch {
+  position: fixed;
+  top: 12px;
+  right: 20px;
+  z-index: 1100;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.language-switch a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.45;
+  filter: brightness(0.75) saturate(0.75);
+  transition: all 0.25s ease;
+}
+
+.language-switch a img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.language-switch a:hover {
+  opacity: 0.85;
+  filter: brightness(0.95);
+  transform: scale(1.08);
+}
+
+.language-switch a.active {
+  opacity: 1;
+  filter: none;
+  border: 2px solid #C6A664;
+  box-shadow: 0 0 6px rgba(198,166,100,0.5);
+}
+
+@media (max-width: 600px) {
+  .language-switch {
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .language-switch a {
+    width: 30px;
+    height: 30px;
+  }
+}
+
 /* ============================================= Mobile verie ============================================= */
 /* ===== NAVBAR ===== */
 @media (max-width: 600px) {
@@ -208,26 +266,47 @@
 <body>
 
   <nav class="navbar">
+<!-- ===== TAALKEUZE ===== -->
+<div class="language-switch">
+
+  <a href="index.html"
+     class="active"
+     title="Nederlands">
+    <img src="photos/NL.avif" alt="Nederlands">
+  </a>
+
+  <a href="Engels/Bible-GB.html"
+     title="English">
+    <img src="photos/GB.jpg" alt="English">
+  </a>
+
+  <a href="Armeens/Bible-AR.html"
+     title="Հայերեն">
+    <img src="photos/AR.webp" alt="Armeens">
+  </a>
+
+</div>
+
     <ul>
       <li><a href="index.html">Bijbel</a></li>
       <li><a href="preek.html">Preek</a></li>
       <li><a href="Onderzoek.html">Studie/Onderzoek</a></li>
       <li><a href="bronnen.html">PDF/Bron</a></li>
+      <li><a href="Lezingen.html">Lezingen</a></li>
       <li><a href="Bibliotheek.html">Bibliotheek</a></li>
     </ul>
   </nav>
   <h1>
     <img src="photos/armenian-cross.png" alt="Armenian Cross" class="armenian-cross">
-    Matthew 1
+    Matteüs 1
   </h1>
 
   <div class="container">
 
     <div class="center">
-      <div class="section-title">The Genealogy of Jesus Christ</div>
+      <div class="section-title">De afkomst van Jezus Christus</div>
 
-      <span class="verses note" onclick="toggleComment('c1')">
-        (1)The book of the genealogy of Jesus Christ, the Son of David, the Son of Abraham:
+      <span class="verses note" onclick="toggleComment('c1')">(1)Overzicht van de afstamming van Jezus Christus, zoon van David, zoon van Abraham.
       </span>
       <div id="c1" class="comment-box">
         <div class="comment-label">💬 Notes Verse 1:</div>
@@ -241,7 +320,7 @@
       </div>
       
 
-      <span class="verses note" onclick="toggleComment('c2')">(2)Abraham begot Isaac, Isaac begot Jacob, and Jacob begot Judah and his brothers.</span>
+      <span class="verses note" onclick="toggleComment('c2')">(2)Abraham verwekte Isaak, Isaak verwekte Jakob, Jakob verwekte Juda en zijn broers,</span>
       <div id="c2" class="comment-box">
         <div class="comment-label">💬 Notes Verse 2:</div>
         While Luke’s genealogy runs from Jesus back to Adam (Lk 3:23-38), Matthew's list descends from <br>
@@ -250,7 +329,7 @@
         promise is fulfilled in Abraham’s greatest Son, Jesus Christ.
       </div>
 
-      <div class="verses note" onclick="toggleComment('c3')">(3)Judah begot Perez and Zerah by Tamar, Perez begot Hezron, and Hezron begot Ram.</div>
+      <div class="verses note" onclick="toggleComment('c3')">(3)Juda verwekte Peres en Zerach bij Tamar, Peres verwekte Chesron, Chesron verwekte Aram,</div>
       <div id="c3" class="comment-box">
         <div class="comment-label">💬 Notes Verse 3:</div>
         1:3 Jewish genealogical lists normally included only men. The mention of women (Tamar, Rahab, Ruth, and <br>
@@ -259,10 +338,10 @@
         women in God's plan of salvation and anticipates the special place of the Virgin Mary in that plan.</p>
       </div>
 
-      <div class="verse"> (4)Ram begot Amminadab, Amminadab begot Nahshon, and Nahshon begot Salmon.</div>
-      <div class="verse">(5)Salmon begot Boaz by Rahab, Boaz begot Obed by Ruth, Obed begot Jesse,</div>
+      <div class="verse"> (4) Aram verwekte Amminadab, Amminadab verwekte Nachson, Nachson verwekte Salmon,</div>
+      <div class="verse">(5)Salmon verwekte Boaz bij Rachab, Boaz verwekte Obed bij Ruth, Obed verwekte Isaï,</div>
 
-      <div class="verses note" onclick="toggleComment('c6')">(6)and Jesse begot David the king. David the king begot Solomon by her who had been the wife of Uriah.</div>
+      <div class="verses note" onclick="toggleComment('c6')">(6)Isaï verwekte David, de koning. David verwekte Salomo bij de vrouw van Uria,</div>
       <div id="c6" class="comment-box">
         <div class="comment-label">💬 Notes Verse 6:</div>
         1:6 Through anointing by Samuel, David was made king. Through his psalms, David was revealed as a great <br>
@@ -270,17 +349,17 @@
         adulterer and a murderer, David also functions as a type for all repentant sinners. </p>
       </div>
 
-      <div class="verse">(7)Solomon begot Rehoboam, Rehoboam begot Abijah, and Abijah begot Asa.</div>
-      <div class="verse">(8)Asa begot Jehoshaphat, Jehoshaphat begot Joram, and Joram begot Uzziah.</div>
-      <div class="verse">(9)Uzziah begot Jotham, Jotham begot Ahaz, and Ahaz begot Hezekiah.</div>
-      <div class="verse">(10)Hezekiah begot Manasseh, Manasseh begot Amon, and Amon begot Josiah.</div>
-      <div class="verse">(11)Josiah begot Jeconiah and his brothers about the time they were carried away to Babylon.</div>
-      <div class="verse">(12)And after they were brought to Babylon, Jeconiah begot Shealtiel, and Shealtiel begot Zerubbabel.</div>
-      <div class="verse">(13)Zerubbabel begot Abiud, Abiud begot Eliakim, and Eliakim begot Azor.</div>
-      <div class="verse">(14)Azor begot Zadok, Zadok begot Achim, and Achim begot Eliud.</div>
-      <div class="verse">(15)Eliud begot Eleazar, Eleazar begot Matthan, and Matthan begot Jacob.</div>
+      <div class="verse">(7)Salomo verwekte Rechabeam, Rechabeam verwekte Abia, Abia verwekte Asaf,</div>
+      <div class="verse">(8)Asaf verwekte Josafat, Josafat verwekte Joram, Joram verwekte Uzzia,</div>
+      <div class="verse">(9)Uzzia verwekte Jotam, Jotam verwekte Achaz, Achaz verwekte Hizkia,</div>
+      <div class="verse">(10)Hizkia verwekte Manasse, Manasse verwekte Amos, Amos verwekte Josia,</div>
+      <div class="verse">(11)Josia verwekte Jechonja en zijn broers rond het begin van de Babylonische ballingschap.</div>
+      <div class="verse">(12)Ten tijde van de Babylonische ballingschap verwekte Jechonja Sealtiël, Sealtiël verwekte Zerubbabel,</div>
+      <div class="verse">(13)Zerubbabel verwekte Abiud, Abiud verwekte Eljakim, Eljakim verwekte Azor,</div>
+      <div class="verse">(14)Azor verwekte Zadok, Zadok verwekte Achim, and Achim verwekte Eliud.</div>
+      <div class="verse">(15)Eliud verwekte Eleazar, Eleazar verwekte Matthan, and Matthan verwekte Jacob.</div>
 
-      <div class="verses note" onclick="toggleComment('c16')">(16)And Jacob begot Joseph the husband of Mary, of whom was born Jesus who is called Christ.</div>
+      <div class="verses note" onclick="toggleComment('c16')">(16)Jakob verwekte Jozef, de man van Maria. Bij haar werd Jezus verwekt, die Christus genoemd wordt.</div>
       <div id="c16" class="comment-box">
         <div class="comment-label">💬 Notes Verse 16:</div>
         1:16 Joseph can be named as Jesus’ immediate predecessor since OT marriage laws confer hereditary rights <br>
@@ -289,7 +368,7 @@
         begotten of Joseph. (See also note on Lk 3:23-38.)</p>
       </div>
 
-      <div class="verses note" onclick="toggleComment('c17')">(17)So all the generations from Abraham to David are fourteen generations, from David until the captivity in Babylon are fourteen generations, and from the captivity in Babylon until the Christ are fourteen generations.</div>
+      <div class="verses note" onclick="toggleComment('c17')">(17)Van Abraham tot David telt de lijst dus veertien generaties, van David tot aan de Babylonische ballingschap veertien generaties, en vanaf de Babylonische ballingschap tot Christus veertien generaties.</div>
       <div id="c17" class="comment-box">
         <div class="comment-label">💬 Notes Verse 17:</div>
         1:17 Christ's ancestors are arranged in three groups of fourteen generations. Fourteen is the numerical <br>
@@ -299,9 +378,9 @@
       </div>
 
       <div class="section-title">Christ Born of Mary</div>
-      <div class="verse">(18)Now the birth of Jesus Christ was as follows: After His mother Mary was betrothed to Joseph, before they came together, she was found with child of the Holy Spirit.</div>
+      <div class="verse">(18)De afkomst van Jezus Christus was als volgt. Toen zijn moeder Maria al was uitgehuwelijkt aan Jozef maar nog niet bij hem woonde, bleek ze zwanger te zijn door de heilige Geest.</div>
 
-      <div class="verses note" onclick="toggleComment('c19')">(19)Then Joseph her husband, being a just man, and not wanting to make her a public example, was minded to put her away secretly.</div>
+      <div class="verses note" onclick="toggleComment('c19')">(19)Haar man Jozef, die een rechtschapen mens was, wilde haar niet in opspraak brengen en dacht erover haar in stilte te verstoten.</div>
       <div id="c19" class="comment-box">
         <div class="comment-label">💬 Notes Verse 19:</div>
         1:19 The righteousness of Joseph consisted of a mercy that transcends the Law (Hos 6:6). Joseph showed <br>
@@ -313,7 +392,7 @@
         on Est 2:7.)</p>
       </div>
 
-      <div class="verses note" onclick="toggleComment('c20')">(20)But while he thought about these things, behold, an angel of the Lord appeared to him in a dream, saying, “Joseph, son of David, do not be afraid to take to you Mary your wife, for that which is conceived in her is of the Holy Spirit. </div>
+      <div class="verses note" onclick="toggleComment('c20')">(20)Toen hij dit overwoog, verscheen hem in een droom een engel van de Heer, die zei: ‘Jozef, zoon van David, wees niet bang je vrouw Maria bij je te nemen, want het kind dat ze draagt is verwekt door de heilige Geest.</div>
       <div id="c20" class="comment-box">
         <div class="comment-label">💬 Notes Verse 20:</div>
         1:20 An angel (or "messenger") of the Lord dispels Joseph’s false reasoning by announcing the utterly <br>
@@ -321,9 +400,9 @@
         divinity, only a revelation by God could serve as adequate evidence of this miracle. </p>
       </div>
 
-      <div class="verse">(21)And she will bring forth a Son, and you shall call His name Jesus, for He will save His people from their sins.” </div>
+      <div class="verse">(21)Ze zal een zoon baren. Geef Hem de naam Jezus,  want Hij zal zijn volk bevrijden van hun zonden.’</div>
 
-      <div class="verses note" onclick="toggleComment('c22')">(22)So all this was done that it might be fulfilled which was spoken by the Lord through the prophet, saying:</div>
+      <div class="verses note" onclick="toggleComment('c22')">(22)Dit alles is gebeurd omdat in vervulling moest gaan wat bij monde van de profeet door de Heer is gezegd:</div>
       <div id="c22" class="comment-box">
         <div class="comment-label">💬 Notes Verse 22:</div>
         1:22 Matthew repeatedly uses the formula that it might be fulfilled which was spoken (see 2:15, 23; 4:14;<br>
@@ -332,7 +411,7 @@
         creation. </p>
       </div>
 
-      <div class="verses note" onclick="toggleComment('c23')">(23)“Behold, the virgin shall be with child, and bear a Son, and they shall call His name Immanuel,” which is translated, “God with us.”</div>
+      <div class="verses note" onclick="toggleComment('c23')">(23)‘De maagd zal zwanger zijn en een zoon baren, en men zal Hem de naam Immanuel geven,’ wat in onze taal betekent: ‘God is met ons’.</div>
       <div id="c23" class="comment-box">
         <div class="comment-label">💬 Notes Verse 23:</div>
         1:23 The conception of Jesus fulfills Is 7:14, where we are told that a virgin would conceive and bear a Son. <br>
@@ -341,9 +420,9 @@
         with us declare Christ's divinity. </p>
       </div>
 
-      <div class="verse">(24)Then Joseph, being aroused from sleep, did as the angel of the Lord commanded him and took to him his wife,</div>
+      <div class="verse">(24)Jozef werd wakker en deed wat de engel van de Heer hem had opgedragen: hij nam zijn vrouw bij zich,</div>
 
-      <div class="verses note" onclick="toggleComment('c25')">(25)and did not know her till she had brought forth her firstborn Son. And he called His name Jesus.</div>
+      <div class="verses note" onclick="toggleComment('c25')">(25)maar hij had geen gemeenschap met haar voordat ze haar zoon gebaard had. En hij gaf Hem de naam Jezus.</div>
       <div id="c25" class="comment-box">
         <div class="comment-label">💬 Notes Verse 25:</div>
         1:25 The use of the word till does not imply that Joseph had marital relations with Mary after the Savior's
