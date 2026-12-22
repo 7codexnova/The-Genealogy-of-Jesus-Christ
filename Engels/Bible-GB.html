@@ -180,7 +180,8 @@
       color: #3B2D57;
     }
 
-/* ===== TAALKEUZE ===== */
+
+/* ===== TAALKEUZE DESKTOP ===== */
 .language-switch {
   position: fixed;
   top: 12px;
@@ -225,19 +226,53 @@
   box-shadow: 0 0 6px rgba(198,166,100,0.5);
 }
 
+/* ===== MOBIELE LAYOUT ===== */
 @media (max-width: 600px) {
+
+  /* Navbar krijgt ruimte voor taalkeuze */
+  .navbar {
+    padding-top: 43px;
+  }
+
+  /* Taalkeuze op eigen rij */
   .language-switch {
-    top: 8px;
-    right: 8px;
-    gap: 6px;
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
   }
 
   .language-switch a {
     width: 30px;
     height: 30px;
   }
-}
 
+  /* Navigatie horizontaal scrollbaar */
+  .navbar ul {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0;
+  }
+
+  .navbar li {
+    flex: 0 0 auto;
+  }
+
+  .navbar li a {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+}
 /* ============================================= Mobile verie ============================================= */
 /* ===== NAVBAR ===== */
 @media (max-width: 600px) {
